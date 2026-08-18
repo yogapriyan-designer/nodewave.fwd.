@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NodeWave FWD — Full-Stack Web Studio</title>
+<link rel="stylesheet" href="home.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.18/lenis.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- EmailJS — sends the inquiry form below straight to your inbox with
+     no backend. Sign up free at https://www.emailjs.com, then fill in
+     your own Public Key / Service ID / Template ID in the
+     initEmailJS()/inquiryForm script near the bottom of this file. -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<canvas id="waves"></canvas>
+<div class="vignette"></div>
+
+<div class="page">
+
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="logo.png" alt="NodeWave FWD" onerror="this.style.display='none'" />
+      </div>
+      <span class="brand-name">NodeWave <span class="accent">FWD</span></span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a class="hire-btn" href="#contact">
+      Hire Us
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M5 12h14M13 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </nav>
+
+  <section class="hero">
+    <div class="mark">
+      <div class="orbit-dot"></div>
+      <img src="logo.png" alt="NodeWave FWD logo" />
+    </div>
+
+    <p class="badge">Full-Stack Studio &middot; Est. 2025</p>
+
+    <h1 class="headline fold-text" data-fold-hinge="top">
+      We build the web,<br />
+      in <span class="wave-word">waves</span>.
+    </h1>
+
+    <p class="hero-sub">
+      NodeWave FWD is a 6-member full-stack team crafting animated,
+      modern, production-grade web experiences for ambitious founders &amp; brands.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#contact">
+        Start a Project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+        </svg>
+      </a>
+      <a class="btn-secondary" href="#work">See Our Work</a>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Specialists</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">MERN<span class="plus">+</span></div>
+        <div class="stat-label">Tech Stack</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">SRM</div>
+        <div class="stat-label">University</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">&infin;</div>
+        <div class="stat-label">Ideas Shipped</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <p class="eyebrow-label">What We Do</p>
+    <h2 class="services-title fold-text" data-fold-hinge="top">
+      Services that <span class="wave-word">scale with</span><br />
+      <span class="accent-alt">you</span>
+    </h2>
+
+    <div class="service-grid service-accordion" id="service-accordion">
+
+      <div class="service-card" data-index="0">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>Full-Stack Web Apps</h3>
+          <p>End-to-end MERN+ applications, dashboards, SaaS platforms built to scale.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="1">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5"/>
+              <circle cx="17.5" cy="10.5" r=".5"/>
+              <circle cx="8.5" cy="7.5" r=".5"/>
+              <circle cx="6.5" cy="12.5" r=".5"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.4-4.5-8-10-8z"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>UI / UX Design</h3>
+          <p>Wireframes, prototypes, motion-rich interfaces that convert visitors to users.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="2">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>Landing Pages</h3>
+          <p>Animated, SEO-ready marketing sites that load fast and rank higher.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="3">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>E-commerce</h3>
+          <p>Storefronts with cart, checkout, payments and admin — Shopify or custom.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="4">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>APIs &amp; Integrations</h3>
+          <p>REST &amp; GraphQL APIs, third-party integrations, webhooks and automation.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="5">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <line x1="11" y1="18" x2="13" y2="18"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>Responsive Design</h3>
+          <p>Pixel-perfect across mobile, tablet, desktop and ultra-wide screens.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="6">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>Security &amp; Auth</h3>
+          <p>JWT, OAuth, RBAC, RLS — production-grade auth &amp; data protection.</p>
+        </span>
+      </div>
+
+      <div class="service-card" data-index="7">
+        <span class="sv-media">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            </svg>
+          </div>
+        </span>
+        <span class="sv-copy">
+          <h3>DevOps &amp; Deploy</h3>
+          <p>CI/CD, Docker, AWS, Vercel — ship continuously with confidence.</p>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="team" id="team">
+    <p class="eyebrow-label">The Crew</p>
+    <h2 class="team-title fold-text" data-fold-hinge="top">
+      Engineered together,<br />
+      shipped as <span class="wave-word">one</span>
+    </h2>
+    <p class="team-sub">
+      A six-person full-stack crew from SRM Institute of Science and Technology — each member owns a craft.
+    </p>
+    <p class="team-lede">Proud full stack web developers &middot; Led by <b>yoga priyan B</b></p>
+
+    <div class="dc-carousel" id="team-carousel" tabindex="0">
+      <div class="dc-stage" id="team-stage">
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Mr. Yoga Priyan B </h3>
+              <p class="role">Full-Stack <span class="hl">Web Developer</span></p>
+              <span class="core-badge">founder</span>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links">
+            <a href="mailto:nodeyoga06@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              nodeyoga06@gmail.com
+            </a>
+            <a href="https://github.com/yogapriyan-designer" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              yoga priyan-08
+            </a>
+          </div>
+        </div>
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Ms. Ashika Vishwanathan</h3>
+              <p class="role">Core <span class="hl">Front-End Developer</span></p>
+              <span class="core-badge">Core Member</span>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links">
+            <a href="mailto:nodeashi.fwd@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              nodeashi.fwd@gmail.com
+            </a>
+            <a href="https://github.com/Ashika-01" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              Ashika-01
+            </a>
+          </div>
+        </div>
+  <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Mr. Barath G</h3>
+              <p class="role">Core <span class="hl">Back-End Developer</span></p>
+              <span class="core-badge">Core Member</span>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links">
+            <a href="mailto:nodebarath03.gamil.com@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              nodebarath03.gamil.com@gmail.com
+            </a>
+            <a href="https://github.com/barathgd-coder" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              barathgd-coder
+            </a>
+          </div>
+        </div>
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Ms. Niranjana R</h3>
+              <p class="role">UI/UX <span class="hl">Designer &amp; Front-End</span></p>
+              <span class="core-badge">Core Member</span>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links">
+            <a href="mailto:nodenira02.gamil.com@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              nodenira02.gamil.com@gmail.com
+            </a>
+            <a href="https://github.com/niranjana1257" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              niranjana1257
+            </a>
+          </div>
+        </div>
+
+      
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Mr. Kishore Anandan S</h3>
+              <p class="role"><span class="hl">Design &amp; Deployment</span></p>
+              <span class="core-badge">Core Member</span>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links">
+            <a href="mailto:nodekish05@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              nodekish05@gmail.com
+            </a>
+            <a href="https://github.com/nodekish05-lgtm" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              nodekish05-lgtm
+            </a>
+          </div>
+        </div>
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Ms. Kirija A</h3>
+              <p class="role">Content <span class="hl">Testing &amp; Analyser</span></p>
+              <span class="core-badge">Core Member</span>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links">
+            <a href="mailto:nodeKirija.fwd@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              nodeKirija.fwd@gmail.com
+            </a>
+            <a href="https://github.com/kirija16" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              kirija16
+            </a>
+          </div>
+        </div>
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Mr. Niranjan</h3>
+              <p class="role"><span class="hl">Member</span></p>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links"></div>
+        </div>
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Ms. Nivedha</h3>
+              <p class="role"><span class="hl">Member</span></p>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links"></div>
+        </div>
+
+        <div class="dc-card team-card">
+          <div class="team-card-top">
+            <div>
+              <h3>Mr. Kirthish</h3>
+              <p class="role"><span class="hl">Member</span></p>
+            </div>
+            <div class="avatar"></div>
+          </div>
+          <p class="team-meta">B.Tech IT &middot; SRM</p>
+          <div class="team-links"></div>
+        </div>
+
+      </div>
+
+      <button type="button" class="dc-arrow dc-arrow--prev" id="team-prev" aria-label="Previous member">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="dc-arrow dc-arrow--next" id="team-next" aria-label="Next member">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="dc-dots" id="team-dots"></div>
+    </div>
+  </section>
+
+  <section class="halftone-strip" id="team-halftone">
+    <div class="halftone-box halftone-box--empty" id="team-halftone-canvas"></div>
+  </section>
+
+  <!-- =========================================================
+       LEADERBOARD SECTION
+       Restyled version of the "Proof Sheet" scoring tracker,
+       merged in next to the team section, using the same design
+       tokens (colors / fonts) as the rest of home.html.
+
+       IMPORTANT — READ BEFORE DEPLOYING:
+       This uses the browser's localStorage as its data store.
+       localStorage is PER BROWSER / PER DEVICE — it is NOT shared
+       between visitors. That means:
+         - Scores an admin enters on their own laptop will only
+           show up in THAT browser, not on a teammate's phone or
+           another visitor's computer.
+         - Clearing browser data / using a different browser or
+           incognito window wipes or hides the board.
+       This is fine for a local demo or a single shared admin
+       machine, but for a REAL team leaderboard visible to everyone
+       who opens the site, you need shared storage — e.g. a small
+       backend (Firebase, Supabase, or a simple REST API) instead
+       of localStorage. Ask if you'd like help wiring one of those up.
+  ========================================================= -->
+  <section class="leaderboard" id="leaderboard">
+    <p class="eyebrow-label">Team Standings</p>
+    <div class="leaderboard-head">
+      <h2 class="leaderboard-title fold-text" data-fold-hinge="top">
+        Proof sheet <span class="wave-word">leaderboard</span>
+      </h2>
+      <div class="lb-tabs">
+        <button class="lb-tab lb-active" data-lb-view="board">Leaderboard</button>
+        <button class="lb-tab" data-lb-view="admin">Admin</button>
+      </div>
+    </div>
+
+    <p class="lb-note">
+      Heads up: scores are currently stored in this browser only (localStorage),
+      so they won't sync across different visitors or devices yet. See the
+      comment in the page source for what to change for a fully shared board.
+    </p>
+
+    <div id="lb-board" class="lb-view lb-active-view">
+      <div id="lb-board-content" class="lb-loading">Loading standings&hellip;</div>
+    </div>
+
+    <div id="lb-admin" class="lb-view">
+      <div id="lb-admin-content" class="lb-loading">Loading&hellip;</div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="why-copy">
+      <p class="eyebrow-label">Why NodeWave</p>
+      <h2 class="why-title fold-text" data-fold-hinge="top">
+        Built like engineers,<br />
+        shipped like <span class="wave-word">founders</span>
+      </h2>
+
+      <ul class="why-list">
+        <li>Animated, motion-rich interfaces by default</li>
+        <li>Production-grade architecture from day one</li>
+        <li>Weekly demos &mdash; no surprises at launch</li>
+        <li>Designer + developer in one room</li>
+        <li>Post-launch support &amp; analytics included</li>
+      </ul>
+    </div>
+    <div class="electric-border" id="terminal-border">
+      <div class="eb-canvas-container">
+        <canvas class="eb-canvas"></canvas>
+      </div>
+      <div class="eb-layers">
+        <div class="eb-glow-1"></div>
+        <div class="eb-glow-2"></div>
+        <div class="eb-background-glow"></div>
+      </div>
+      <div class="eb-content">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-cyan"></span>
+            <span class="terminal-path">~/nodewave-fwd</span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="prompt">$</span> npx create nodewave-app</p>
+            <p><span class="arrow">&rarr;</span> scaffolding React + TypeScript&hellip;</p>
+            <p><span class="arrow">&rarr;</span> wiring Tailwind + Framer Motion&hellip;</p>
+            <p><span class="arrow">&rarr;</span> connecting MongoDB Atlas&hellip;</p>
+            <p><span class="arrow">&rarr;</span> deploying to AWS edge &#10003;</p>
+            <p class="ready">ready in 4.2s &mdash; your idea is live &#128640;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="scroll-stack-scroller">
+      <div class="scroll-stack-inner">
+
+        <div class="scroll-stack-card">
+          <span class="step-badge">Step 01</span>
+          <div class="process-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3>Discover</h3>
+          <p>We listen to your idea, research the market and define a clear scope.</p>
+        </div>
+
+        <div class="scroll-stack-card">
+          <span class="step-badge">Step 02</span>
+          <div class="process-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
+            </svg>
+          </div>
+          <h3>Design</h3>
+          <p>Wireframes &amp; motion-rich prototypes shaped around your brand.</p>
+        </div>
+
+        <div class="scroll-stack-card">
+          <span class="step-badge">Step 03</span>
+          <div class="process-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <h3>Develop</h3>
+          <p>Clean, typed, tested code shipped in weekly milestones.</p>
+        </div>
+
+        <div class="scroll-stack-card">
+          <span class="step-badge">Step 04</span>
+          <div class="process-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 2v6l-5 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-5-9V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="7" y1="15" x2="17" y2="15"/>
+            </svg>
+          </div>
+          <h3>Test</h3>
+          <p>Cross-device QA, performance audits and security checks.</p>
+        </div>
+
+        <div class="scroll-stack-card">
+          <span class="step-badge">Step 05</span>
+          <div class="process-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+            </svg>
+          </div>
+          <h3>Launch</h3>
+          <p>Deploy to production with CI/CD and ongoing support.</p>
+        </div>
+
+        <div class="scroll-stack-end"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <p class="eyebrow-label">Selected Work</p>
+    <h2 class="work-title fold-text" data-fold-hinge="top">Recent <span class="wave-word">launches</span></h2>
+
+    <div class="work-grid">
+
+      <a class="work-card" href="https://omni-literate-cart-flow.base44.app/" target="_blank" rel="noopener noreferrer">
+        <div class="work-thumb">
+          <span class="work-num">01</span>
+        </div>
+        <div class="work-info">
+          <h3>OmniCart</h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </div>
+        <p class="work-url">omni-literate-cart-flow.base44.app</p>
+      </a>
+
+      <a class="work-card" href="https://homeloantrichy.com" target="_blank" rel="noopener noreferrer">
+        <div class="work-thumb">
+          <span class="work-num">02</span>
+        </div>
+        <div class="work-info">
+          <h3>Home Loan Trichy</h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </div>
+        <p class="work-url">homeloantrichy.com</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-copy">
+      <p class="eyebrow-label">Let's Talk</p>
+      <h2 class="contact-title fold-text" data-fold-hinge="top">
+        Ride the next <span class="wave-word">wave</span><br />
+        with us
+      </h2>
+      <p class="contact-sub">
+        Tell us about your idea. We reply within 24 hours with a clear scope and timeline.
+      </p>
+
+      <div class="contact-list">
+
+        <a class="contact-item" href="tel:+916374772500">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <span>+91 6374 772 500</span>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/919894480430" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </span>
+          <span>WhatsApp +91 98944 80430</span>
+        </a>
+
+        <a class="contact-item" href="https://instagram.com/nodewave.fwd" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </span>
+          <span>@nodewave.fwd</span>
+        </a>
+
+        <a class="contact-item" href="https://www.linkedin.com/in/barath-gurubaran-51169b403" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </span>
+          <span>Connect on LinkedIn</span>
+        </a>
+
+      </div>
+    </div>
+
+    <form class="contact-form" id="inquiry-form">
+      <!-- Small status line shown while sending / after success or failure.
+           Purely cosmetic — the JS below toggles its text and a class. -->
+      <p class="form-status" id="form-status" aria-live="polite"></p>
+
+      <label for="c-name">Your Name</label>
+      <input type="text" id="c-name" placeholder="Jane Doe" autocomplete="name" required />
+
+      <div class="form-row">
+        <div>
+          <label for="c-mobile">Mobile</label>
+          <input type="tel" id="c-mobile" placeholder="+91 98765 43210" autocomplete="tel" />
+        </div>
+        <div>
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" placeholder="you@company.com" autocomplete="email" required />
+        </div>
+      </div>
+
+      <label for="c-type">What website do you need?</label>
+      <input type="text" id="c-type" placeholder="E-commerce, portfolio, SaaS dashboard&hellip;" />
+
+      <label for="c-details">Project Details</label>
+      <textarea id="c-details" rows="5" placeholder="Tell us what you want to build&hellip;"></textarea>
+
+      <button type="submit" id="inquiry-submit">
+        <span class="btn-label">Send Inquiry</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+</div>
+
+<script type="module">
+
+  import { Renderer, Program, Triangle, Mesh, Texture } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.6/src/index.js';
+
+  const vertex = `#version 300 es
+  in vec2 position;
+  out vec2 vUv;
+  void main() {
+    vUv = position * 0.5 + 0.5;
+    gl_Position = vec4(position, 0.0, 1.0);
+  }
+  `;
+
+  const fragment = `#version 300 es
+  precision highp float;
+
+  uniform sampler2D tMap;
+  uniform vec2 iResolution;
+  uniform vec2 uImageSize;
+  uniform float uFitScale;
+  uniform float uOffsetY;
+  uniform vec2 uMouse;
+  uniform float uActivity;
+
+  uniform float uDotSize;
+  uniform float uDensity;
+  uniform float uAngle;
+  uniform int uShape;
+  uniform vec3 uInk;
+  uniform vec3 uPaper;
+  uniform int uMode;
+  uniform float uContrast;
+  uniform float uInvert;
+
+  uniform float uRevealRadius;
+  uniform float uEdge;
+  uniform float uIdleReveal;
+  uniform int uTrigger;
+
+  in vec2 vUv;
+  out vec4 fragColor;
+
+  vec2 uAspect() {
+    return vec2(iResolution.x / max(iResolution.y, 1.0), 1.0);
+  }
+
+  vec2 coverUv(vec2 uv) {
+  float ia = uImageSize.x / max(uImageSize.y, 1.0);
+  float pa = iResolution.x / max(iResolution.y, 1.0);
+  vec2 s = pa > ia ? vec2(1.0, ia / pa) : vec2(pa / ia, 1.0);
+  s /= uFitScale;
+  vec2 c = (uv - 0.5) * s + 0.5;
+  c.y -= uOffsetY;
+  return c;
+}
+
+  vec3 gradeRGB(vec3 c) {
+    c = clamp((c - 0.5) * uContrast + 0.5, 0.0, 1.0);
+    return mix(c, 1.0 - c, uInvert);
+  }
+
+  float shapeDist(vec2 f) {
+    if (uShape == 1) return max(abs(f.x), abs(f.y));
+    if (uShape == 2) return abs(f.x) + abs(f.y);
+    if (uShape == 3) return abs(f.y);
+    return length(f);
+  }
+
+  mat2 rot(float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  vec4 sampleCell(vec2 st, float dens, float ang) {
+    vec2 rp = rot(ang) * st * dens;
+    vec2 center = floor(rp) + 0.5;
+    vec2 stC = rot(-ang) * (center / dens);
+    vec2 uvC = stC / uAspect();
+    return texture(tMap, clamp(coverUv(uvC), 0.0, 1.0));
+  }
+
+  float coverage(vec2 st, float dens, float ang, float ink, float rscale) {
+    vec2 rp = rot(ang) * st * dens;
+    vec2 f = fract(rp) - 0.5;
+    float d = shapeDist(f);
+    float r = sqrt(clamp(ink, 0.0, 1.0)) * 0.72 * rscale * uDotSize;
+    float w = length(fwidth(rp)) * 0.6 + 1e-4;
+    return smoothstep(r + w, r - w, d);
+  }
+
+  void main() {
+    vec2 aspect = uAspect();
+    vec2 st = vUv * aspect;
+    float ang = radians(uAngle);
+
+    vec2 duv = (vUv - uMouse) * aspect;
+    float dist = length(duv);
+
+    float act = uTrigger == 2 ? 1.0 : (uTrigger == 0 ? 0.0 : uActivity);
+    float radius = max(uRevealRadius, 1e-4) * mix(0.4, 1.0, act);
+
+    float px = 1.4 / max(iResolution.y, 1.0);
+    float band = max(px, radius * (1.0 - clamp(uEdge, 0.0, 1.0)) * 0.45);
+    float loupe = 1.0 - smoothstep(radius - band, radius + band, dist);
+    float focus = clamp(max(loupe * act, uIdleReveal), 0.0, 1.0);
+
+    float dens = uDensity;
+
+    vec3 print;
+    if (uMode == 2) {
+      vec3 gc = gradeRGB(sampleCell(st, dens, ang + radians(15.0)).rgb);
+      vec3 gm = gradeRGB(sampleCell(st, dens, ang + radians(75.0)).rgb);
+      vec3 gy = gradeRGB(sampleCell(st, dens, ang).rgb);
+      vec3 gk = gradeRGB(sampleCell(st, dens, ang + radians(45.0)).rgb);
+      float c = 1.0 - gc.r;
+      float m = 1.0 - gm.g;
+      float y = 1.0 - gy.b;
+      float k = 1.0 - dot(gk, vec3(0.299, 0.587, 0.114));
+      float gcr = min(min(c, m), y) * 0.5;
+      c = clamp(c - gcr, 0.0, 1.0);
+      m = clamp(m - gcr, 0.0, 1.0);
+      y = clamp(y - gcr, 0.0, 1.0);
+      k = clamp(max(gcr, k * k * 0.9), 0.0, 1.0);
+      float covC = coverage(st, dens, ang + radians(15.0), c, 0.82);
+      float covM = coverage(st, dens, ang + radians(75.0), m, 0.82);
+      float covY = coverage(st, dens, ang, y, 0.82);
+      float covK = coverage(st, dens, ang + radians(45.0), k, 0.78);
+      print = uPaper;
+      print = mix(print, print * vec3(0.10, 0.72, 0.90), covC);
+      print = mix(print, print * vec3(0.92, 0.10, 0.52), covM);
+      print = mix(print, print * vec3(0.98, 0.86, 0.10), covY);
+      print = mix(print, print * vec3(0.08), covK);
+    } else if (uMode == 1) {
+      vec3 ink2 = mix(uInk.gbr, vec3(0.90, 0.24, 0.30), 0.7);
+      float lumA = dot(gradeRGB(sampleCell(st, dens, ang).rgb), vec3(0.299, 0.587, 0.114));
+      float lumB = dot(gradeRGB(sampleCell(st, dens, ang + radians(38.0)).rgb), vec3(0.299, 0.587, 0.114));
+      float covA = coverage(st, dens, ang, 1.0 - lumA, 1.0);
+      float covB = coverage(st, dens, ang + radians(38.0), pow(1.0 - lumB, 1.4), 0.92);
+      print = uPaper;
+      print = mix(print, ink2, covB * 0.85);
+      print = mix(print, uInk, covA);
+    } else {
+      float lum = dot(gradeRGB(sampleCell(st, dens, ang).rgb), vec3(0.299, 0.587, 0.114));
+      float cov = coverage(st, dens, ang, 1.0 - lum, 1.0);
+      print = mix(uPaper, uInk, cov);
+    }
+
+    float t = clamp(dist / radius, 0.0, 1.0);
+    float bend = t * t * t * t;
+    vec2 dir = dist > 1e-5 ? duv / dist : vec2(0.0);
+    vec2 off = dir * bend * radius * 0.22 / aspect;
+    vec2 ca = dir * bend * 0.0045 / aspect;
+    vec3 sharp = gradeRGB(vec3(
+      texture(tMap, clamp(coverUv(vUv - off - ca), 0.0, 1.0)).r,
+      texture(tMap, clamp(coverUv(vUv - off), 0.0, 1.0)).g,
+      texture(tMap, clamp(coverUv(vUv - off + ca), 0.0, 1.0)).b
+    ));
+
+    vec3 col = mix(print, sharp, focus);
+    fragColor = vec4(col, 1.0);
+  }
+  `;
+
+  function hexToRgb(hex) {
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || '');
+    return m ? [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255] : [0, 0, 0];
+  }
+
+  const MODES = { mono: 0, duotone: 1, color: 2 };
+  const SHAPES = { circle: 0, square: 1, diamond: 2, line: 3 };
+  const TRIGGERS = { off: 0, hover: 1, always: 2 };
+
+  function initHalftone() {
+    const container = document.getElementById('team-halftone-canvas');
+    if (!container) return;
+
+    // ---- CONFIG: swap src for your own horizontal team/banner image ----
+    // IMPORTANT: this file must exist in the SAME FOLDER as home.html
+    // (next to home.css / logo.png), named exactly "team-banner.jpg".
+    // That file was never provided, which is why the effect currently
+    // shows nothing — the container falls back to a plain gradient with
+    // a note instead of silently rendering black. Drop your real banner
+    // image in and the note + fallback disappear automatically.
+    const opts = {
+      src: 'team-banner.jpg',
+      inkColor: '#35d6e8',
+      paperColor: '#050b14',
+      mode: 'mono',
+      dotSize: 1,
+      dotDensity: 71,
+      angle: 45,
+      shape: 'circle',
+      contrast: 1.15,
+      invert: false,
+      revealRadius: 0.4,
+      edge: 0.8,
+      follow: 0.37,
+      idleReveal: 0,
+      trigger: 'hover'
+      
+    };
+    
+
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 2), alpha: false, antialias: true });
+    const gl = renderer.gl;
+    gl.clearColor(0, 0, 0, 1);
+    gl.canvas.style.width = '100%';
+    gl.canvas.style.height = '100%';
+    gl.canvas.style.display = 'block';
+
+    const texture = new Texture(gl, { generateMipmaps: false });
+
+    const uniforms = {
+      tMap: { value: texture },
+      iResolution: { value: [1, 1] },
+      uImageSize: { value: [1, 1] },
+      // uFitScale < 1 shrinks the photo so it doesn't fill/crop the whole box.
+      uFitScale: { value: 0.82 },
+      // uOffsetY: how far to slide the PHOTO (not the frame) vertically inside
+      // the box. More negative = photo moves further DOWN. Tweak this value
+      // only — the frame/canvas size in CSS (.halftone-box) stays fixed.
+      uOffsetY: { value: -0.18 },
+      uMouse: { value: [0.5, 0.5] },
+      uActivity: { value: 0 },
+      uDotSize: { value: opts.dotSize },
+      uDensity: { value: opts.dotDensity },
+      uAngle: { value: opts.angle },
+      uShape: { value: SHAPES[opts.shape] ?? 0 },
+      uInk: { value: hexToRgb(opts.inkColor) },
+      uPaper: { value: hexToRgb(opts.paperColor) },
+      uMode: { value: MODES[opts.mode] ?? 0 },
+      uContrast: { value: opts.contrast },
+      uInvert: { value: opts.invert ? 1 : 0 },
+      uRevealRadius: { value: opts.revealRadius },
+      uEdge: { value: opts.edge },
+      uIdleReveal: { value: opts.idleReveal },
+      uTrigger: { value: TRIGGERS[opts.trigger] ?? 1 }
+    };
+
+    const program = new Program(gl, { vertex, fragment, uniforms });
+    const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = opts.src;
+    img.onload = () => {
+      texture.image = img;
+      uniforms.uImageSize.value = [img.naturalWidth, img.naturalHeight];
+      // Image loaded fine — swap the placeholder box out for the real canvas.
+      container.classList.remove('halftone-box--empty');
+      container.appendChild(gl.canvas);
+      resize();
+    };
+    img.onerror = () => {
+      console.warn('[team-halftone] Could not load image at "' + opts.src + '". Add that file next to home.html, or change opts.src to your image\'s filename.');
+      // Leave the CSS placeholder (gradient + note) visible instead of an
+      // empty black canvas so the section still looks intentional.
+    };
+
+    function resize() {
+      const w = container.clientWidth || 1;
+      const h = container.clientHeight || 1;
+      renderer.setSize(w, h);
+      uniforms.iResolution.value = [gl.canvas.width, gl.canvas.height];
+    }
+    resize();
+    new ResizeObserver(resize).observe(container);
+
+    const mouse = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, active: 0, target: 0 };
+
+    container.addEventListener('pointermove', e => {
+      const rect = container.getBoundingClientRect();
+      mouse.x = (e.clientX - rect.left) / rect.width;
+      mouse.y = 1 - (e.clientY - rect.top) / rect.height;
+      mouse.target = reduced ? 0 : 1;
+    }, { passive: true });
+    container.addEventListener('pointerleave', () => { mouse.target = 0; }, { passive: true });
+
+    let prev = performance.now();
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
+      prev = now;
+
+      const a = 1 - Math.exp(-dt / Math.max(0.001, opts.follow));
+      mouse.sx += (mouse.x - mouse.sx) * a;
+      mouse.sy += (mouse.y - mouse.sy) * a;
+      const ba = 1 - Math.exp(-dt / 0.18);
+      mouse.active += (mouse.target - mouse.active) * ba;
+
+      uniforms.uMouse.value[0] = mouse.sx;
+      uniforms.uMouse.value[1] = mouse.sy;
+      uniforms.uActivity.value = mouse.active;
+
+      renderer.render({ scene: mesh });
+    }
+    requestAnimationFrame(loop);
+  }
+
+  initHalftone();
+
+  function initTeamCarousel() {
+    const root = document.getElementById('team-carousel');
+    if (!root) return;
+    const cards = Array.from(root.querySelectorAll('.dc-card'));
+    const dotsWrap = document.getElementById('team-dots');
+    const n = cards.length;
+    if (!n) return;
+
+    const cfg = { depth: 220, spread: 90, tilt: 22, dir: 1, visible: 4, falloff: 0.08, blur: 2, duration: 0.7, ease: 'power3.out' };
+    let pos = 0, focus = 0, scale = 1, tween = null;
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dc-dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Go to member ' + (i + 1));
+      dot.addEventListener('click', () => setFocus(i, true));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function layout(p) {
+      cards.forEach((el, i) => {
+        let d = i - p;
+        d = ((d % n) + n) % n;
+        if (d > n / 2) d -= n;
+        const back = Math.max(0, d);
+        const shown = Math.abs(d) <= cfg.visible + 0.5;
+        const tz = -cfg.depth * d;
+        const tx = cfg.dir * cfg.spread * d;
+        const ry = cfg.dir * cfg.tilt * Math.min(Math.max(d, 0), 1);
+        let opacity = d < 0 ? Math.max(0, 1 + d) : Math.max(0, 1 - back * 0.55);
+        if (!shown) opacity = 0;
+        const brightness = Math.max(0.15, 1 - back * cfg.falloff);
+        const blurPx = Math.min(cfg.blur, (back / cfg.visible) * cfg.blur);
+        const zi = Math.round(2000 - d * 20);
+
+        el.style.transform = `translate(-50%, -50%) scale(${scale}) translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg)`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`;
+        el.style.zIndex = zi;
+        el.style.pointerEvents = shown && opacity > 0.05 ? 'auto' : 'none';
+      });
+    }
+
+    function tweenTo(target, animate) {
+      tween?.kill();
+      const proxy = { p: pos };
+      tween = gsap.to(proxy, {
+        p: target,
+        duration: animate ? cfg.duration : 0,
+        ease: cfg.ease,
+        onUpdate: () => { pos = proxy.p; layout(pos); },
+        onComplete: () => { pos = ((pos % n) + n) % n; layout(pos); }
+      });
+    }
+
+    function setFocus(rawIndex, animate) {
+      const idx = ((rawIndex % n) + n) % n;
+      let delta = idx - pos;
+      delta = ((delta % n) + n) % n;
+      if (delta > n / 2) delta -= n;
+      tweenTo(pos + delta, animate);
+      if (idx !== focus) {
+        focus = idx;
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      }
+    }
+
+    document.getElementById('team-prev').addEventListener('click', () => setFocus(focus - 1, true));
+    document.getElementById('team-next').addEventListener('click', () => setFocus(focus + 1, true));
+
+    root.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setFocus(focus - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setFocus(focus + 1, true); }
+    });
+
+    let drag = null;
+    root.addEventListener('pointerdown', e => {
+      tween?.kill();
+      drag = { x: e.clientX, startPos: pos, moved: false, id: e.pointerId };
+    });
+    root.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const stepPx = Math.max(300 * 0.55 * scale, 40);
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; root.setPointerCapture(drag.id); }
+      if (!drag.moved) return;
+      pos = drag.startPos - dx / stepPx;
+      layout(pos);
+    });
+    function endDrag() {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (moved) setFocus(Math.round(pos), true);
+    }
+    root.addEventListener('pointerup', endDrag);
+    root.addEventListener('pointercancel', endDrag);
+
+    cards.forEach((el, i) => {
+      el.addEventListener('click', () => { if (!drag?.moved) setFocus(i, true); });
+    });
+
+    const ro = new ResizeObserver(entries => {
+      const w = entries[0].contentRect.width;
+      const needed = 300 + Math.abs(cfg.spread) * 2 + 120;
+      scale = Math.min(Math.max(w / needed, 0.4), 1);
+      layout(pos);
+    });
+    ro.observe(root);
+
+    layout(0);
+  }
+  document.addEventListener('DOMContentLoaded', initTeamCarousel);
+
+  function initServiceAccordion() {
+    const wrap = document.getElementById('service-accordion');
+    if (!wrap) return;
+    const cards = Array.from(wrap.querySelectorAll('.service-card'));
+    if (window.innerWidth <= 1100) return; // let CSS fallback handle mobile stacking
+    let active = 0;
+    const grow = 4;
+
+    function apply(animate) {
+      cards.forEach((card, i) => {
+        const isActive = i === active;
+        card.classList.toggle('sv-active', isActive);
+        gsap.to(card, {
+          flexGrow: isActive ? grow : 1,
+          duration: animate ? 0.5 : 0,
+          ease: 'power3.out'
+        });
+      });
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('mouseenter', () => { active = i; apply(true); });
+    });
+
+    apply(false);
+  }
+  document.addEventListener('DOMContentLoaded', initServiceAccordion);
+
+  function initElectricBorder() {
+    const container = document.getElementById('terminal-border');
+    if (!container) return;
+    const canvas = container.querySelector('.eb-canvas');
+    const ctx = canvas.getContext('2d');
+
+    const color = '#35d6e8';
+    const speed = 1;
+    const chaos = 0.12;
+    const borderRadius = 16;
+    const borderOffset = 40;
+    const displacement = 40;
+
+    let time = 0, lastTime = 0, width, height;
+
+    function random(x) { return (Math.sin(x * 12.9898) * 43758.5453) % 1; }
+
+    function noise2D(x, y) {
+      const i = Math.floor(x), j = Math.floor(y);
+      const fx = x - i, fy = y - j;
+      const a = random(i + j * 57), b = random(i + 1 + j * 57);
+      const c = random(i + (j + 1) * 57), d = random(i + 1 + (j + 1) * 57);
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+
+    function octavedNoise(x, octaves, lacunarity, gain, amp, freq, t, seed) {
+      let y = 0, amplitude = amp, frequency = freq;
+      for (let i = 0; i < octaves; i++) {
+        y += amplitude * noise2D(frequency * x + seed * 100, t * frequency * 0.3);
+        frequency *= lacunarity;
+        amplitude *= gain;
+      }
+      return y;
+    }
+
+    function getCornerPoint(cx, cy, r, startAngle, arcLength, progress) {
+      const angle = startAngle + progress * arcLength;
+      return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+    }
+
+    function getRoundedRectPoint(t, left, top, w, h, r) {
+      const straightW = w - 2 * r, straightH = h - 2 * r;
+      const cornerArc = (Math.PI * r) / 2;
+      const total = 2 * straightW + 2 * straightH + 4 * cornerArc;
+      const d = t * total;
+      let acc = 0;
+
+      if (d <= acc + straightW) return { x: left + r + ((d - acc) / straightW) * straightW, y: top };
+      acc += straightW;
+      if (d <= acc + cornerArc) return getCornerPoint(left + w - r, top + r, r, -Math.PI / 2, Math.PI / 2, (d - acc) / cornerArc);
+      acc += cornerArc;
+      if (d <= acc + straightH) return { x: left + w, y: top + r + ((d - acc) / straightH) * straightH };
+      acc += straightH;
+      if (d <= acc + cornerArc) return getCornerPoint(left + w - r, top + h - r, r, 0, Math.PI / 2, (d - acc) / cornerArc);
+      acc += cornerArc;
+      if (d <= acc + straightW) return { x: left + w - r - ((d - acc) / straightW) * straightW, y: top + h };
+      acc += straightW;
+      if (d <= acc + cornerArc) return getCornerPoint(left + r, top + h - r, r, Math.PI / 2, Math.PI / 2, (d - acc) / cornerArc);
+      acc += cornerArc;
+      if (d <= acc + straightH) return { x: left, y: top + h - r - ((d - acc) / straightH) * straightH };
+      acc += straightH;
+      return getCornerPoint(left + r, top + r, r, Math.PI, Math.PI / 2, (d - acc) / cornerArc);
+    }
+
+    function updateSize() {
+      const rect = container.getBoundingClientRect();
+      width = rect.width + borderOffset * 2;
+      height = rect.height + borderOffset * 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.scale(dpr, dpr);
+    }
+
+    updateSize();
+    let lastDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function draw(currentTime) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (dpr !== lastDpr) { lastDpr = dpr; updateSize(); }
+
+      const dt = (currentTime - lastTime) / 1000;
+      time += dt * speed;
+      lastTime = currentTime;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(dpr, dpr);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const left = borderOffset, top = borderOffset;
+      const bw = width - 2 * borderOffset, bh = height - 2 * borderOffset;
+      const maxR = Math.min(bw, bh) / 2;
+      const radius = Math.min(borderRadius, maxR);
+      const perimeter = 2 * (bw + bh) + 2 * Math.PI * radius;
+      const samples = Math.floor(perimeter / 2);
+
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const progress = i / samples;
+        const point = getRoundedRectPoint(progress, left, top, bw, bh, radius);
+        const xNoise = octavedNoise(progress * 8, 10, 1.6, 0.7, chaos, 10, time, 0);
+        const yNoise = octavedNoise(progress * 8, 10, 1.6, 0.7, chaos, 10, time, 1);
+        const dx = point.x + xNoise * displacement;
+        const dy = point.y + yNoise * displacement;
+        i === 0 ? ctx.moveTo(dx, dy) : ctx.lineTo(dx, dy);
+      }
+      ctx.closePath();
+      ctx.stroke();
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+    window.addEventListener('resize', updateSize);
+  }
+
+  document.addEventListener('DOMContentLoaded', initElectricBorder);
+
+  function initScrollStack() {
+    const cards = Array.from(document.querySelectorAll('.scroll-stack-card'));
+    const endEl = document.querySelector('.scroll-stack-end');
+    if (!cards.length || !endEl) return;
+
+    const itemStackDistance = 30;
+    const stackPositionPx = window.innerHeight * 0.2;
+    const scaleEndPositionPx = window.innerHeight * 0.1;
+    const baseScale = 0.88;
+    const itemScale = 0.03;
+
+    // Cache each card's document-relative top position instead of calling
+    // getBoundingClientRect() inside the scroll handler. Reading layout on
+    // every scroll tick forces a synchronous reflow each time — with 6
+    // stacked cards that's 6+ forced reflows per frame, which is what was
+    // causing the shaky/stuttery scroll. Now layout is only ever read here,
+    // in measure(), and the scroll handler just does cheap arithmetic + a
+    // transform write.
+    let cardTops = [];
+    let endTop = 0;
+
+    function measure() {
+      const scrollTop = window.scrollY;
+      cardTops = cards.map(card => card.getBoundingClientRect().top + scrollTop);
+      endTop = endEl.getBoundingClientRect().top + scrollTop;
+    }
+
+    function update() {
+      const scrollTop = window.scrollY;
+
+      cards.forEach((card, i) => {
+        const cardTop = cardTops[i];
+        const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
+        const triggerEnd = cardTop - scaleEndPositionPx;
+        const pinStart = triggerStart;
+        const pinEnd = endTop - window.innerHeight / 2;
+
+        const progress = Math.min(1, Math.max(0, (scrollTop - triggerStart) / (triggerEnd - triggerStart || 1)));
+        const targetScale = baseScale + i * itemScale;
+        const scale = 1 - progress * (1 - targetScale);
+
+        let translateY = 0;
+        if (scrollTop >= pinStart && scrollTop <= pinEnd) {
+          translateY = scrollTop - cardTop + stackPositionPx + itemStackDistance * i;
+        } else if (scrollTop > pinEnd) {
+          translateY = pinEnd - cardTop + stackPositionPx + itemStackDistance * i;
+        }
+
+        card.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+        card.style.zIndex = i + 1;
+      });
+    }
+
+    let ticking = false;
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    }
+
+    let lenis;
+    if (window.Lenis) {
+      lenis = new window.Lenis({
+        duration: 1.1,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+
+      // Drive Lenis from GSAP's own ticker instead of a separate
+      // requestAnimationFrame loop. Two independent rAF loops (Lenis's own
+      // + GSAP/ScrollTrigger's) drift apart by a frame or two under load,
+      // which is what produced the jitter — syncing them to one clock
+      // fixes it, and also keeps the "Discover/Design/.../Launch" fold-text
+      // reveal in step with the same scroll position.
+      gsap.ticker.add(time => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      lenis.on('scroll', () => {
+        if (window.ScrollTrigger) ScrollTrigger.update();
+        requestUpdate();
+      });
+    } else {
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+    }
+
+    measure();
+    update();
+
+    // ---- Re-measure once the page has actually finished settling ----
+    // The bug: measure() above runs at DOMContentLoaded, before the
+    // Google Fonts (Space Grotesk / JetBrains Mono) have finished
+    // loading and before images (logo.png, team-banner.jpg) and the
+    // GSAP fold-text / halftone / carousel effects above this section
+    // have finished sizing themselves. Any of those finishing late
+    // shifts everything below on the page down by a few pixels, but
+    // cardTops was never updated to match — so the pin/scale timers
+    // fire at the wrong scroll position and the "one by one" stacking
+    // reveal looks broken (steps jump, overlap wrong, or never fully
+    // stack). Re-measuring after fonts + full load + any later layout
+    // shift fixes this without touching the visual design itself.
+    function scheduleRemeasure() {
+      measure();
+      update();
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleRemeasure);
+    }
+    window.addEventListener('load', scheduleRemeasure);
+
+    // Catch any other late layout shift (images finishing, halftone
+    // canvas mounting, carousel resizing, etc.) without re-reading
+    // layout on every scroll frame — this observer only fires when
+    // the overall page height actually changes.
+    let remeasureTimer = null;
+    const bodyResizeObserver = new ResizeObserver(() => {
+      clearTimeout(remeasureTimer);
+      remeasureTimer = setTimeout(scheduleRemeasure, 120);
+    });
+    bodyResizeObserver.observe(document.body);
+
+    window.addEventListener('resize', () => {
+      measure();
+      update();
+    });
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  document.addEventListener('DOMContentLoaded', initScrollStack);
+
+  function initFoldText() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.fold-text').forEach(el => {
+      const hinge = el.dataset.foldHinge || 'top';
+      const origins = { top: '50% 0%', bottom: '50% 100%', left: '0% 50%', right: '100% 50%' };
+      const rotations = {
+        top: { rotateX: -92, rotateY: 0 },
+        bottom: { rotateX: 92, rotateY: 0 },
+        left: { rotateX: 0, rotateY: 92 },
+        right: { rotateX: 0, rotateY: -92 }
+      };
+
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) textNodes.push(node);
+
+      textNodes.forEach(textNode => {
+        const normalized = textNode.textContent.replace(/\s+/g, ' ');
+        if (!normalized) return;
+
+        const frag = document.createDocumentFragment();
+        normalized.split('').forEach(ch => {
+          if (ch === ' ') {
+            frag.appendChild(document.createTextNode(' '));
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'fold-piece';
+          span.style.transformOrigin = origins[hinge];
+          span.textContent = ch;
+          frag.appendChild(span);
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+
+      const pieces = el.querySelectorAll('.fold-piece');
+      const fromVars = {
+        opacity: 0,
+        rotateX: reduceMotion ? 0 : rotations[hinge].rotateX,
+        rotateY: reduceMotion ? 0 : rotations[hinge].rotateY
+      };
+
+      gsap.set(pieces, fromVars);
+
+      gsap.to(pieces, {
+        opacity: 1, rotateX: 0, rotateY: 0,
+        duration: reduceMotion ? 0.22 : 0.65,
+        stagger: reduceMotion ? 0.02 : 0.045,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initFoldText);
+
+  const canvas = document.getElementById('waves');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const layers = [
+    { amp: 26, len: 0.0018, speed: 0.00035, y: 0.72, color: 'rgba(53,214,232,0.08)' },
+    { amp: 40, len: 0.0012, speed: 0.00022, y: 0.82, color: 'rgba(58,91,217,0.08)' },
+  ];
+
+  const particles = Array.from({ length: 16 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.6 + 0.6,
+    drift: Math.random() * 0.00006 + 0.00002,
+    phase: Math.random() * Math.PI * 2,
+  }));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+
+    layers.forEach(layer => {
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 8) {
+        const y = layer.y * h + Math.sin(x * layer.len + t * layer.speed) * layer.amp;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = layer.color;
+      ctx.fill();
+    });
+
+    particles.forEach(p => {
+      const px = p.x * w;
+      const py = p.y * h + Math.sin(t * p.drift + p.phase) * 20;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(53,214,232,0.5)';
+      ctx.shadowColor = 'rgba(53,214,232,0.8)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  /* =========================================================
+     EMAILJS — INQUIRY FORM
+     Sends the contact form straight to your inbox with no backend.
+
+     SETUP (one-time, ~5 minutes):
+       1. Create a free account at https://www.emailjs.com
+       2. Add an Email Service (e.g. Gmail) — note its "Service ID"
+       3. Create an Email Template — note its "Template ID". Use
+          template variables that match the names sent below:
+          {{from_name}}, {{from_mobile}}, {{from_email}},
+          {{project_type}}, {{message}}
+       4. Copy your "Public Key" from Account > General
+
+     Then replace the three placeholders just below.
+
+     IF EMAIL STILL WON'T SEND, check these in order — they cause
+     ~95% of "form submits but nothing arrives" reports:
+
+       1. Template's "To Email" field (EmailJS dashboard → your
+          template → Settings tab). It must contain a real address,
+          e.g. yourname@gmail.com — NOT a variable like {{to_email}},
+          since this form never sends a "to_email" param. If it's set
+          to a variable with nothing matching, EmailJS silently fails
+          the send with "recipients address is empty".
+       2. Gmail/Outlook service connection expired (EmailJS dashboard
+          → Email Services). OAuth services occasionally need
+          reconnecting — look for a "Reconnect" warning there.
+       3. Free-plan monthly send limit (200/mo) reached — check
+          Account → Usage.
+       4. Public Key / Service ID / Template ID copied from a
+          different EmailJS account or an old project.
+       5. Domain restriction under Account → Security → "Allowed
+          origins" — if it's set, your live domain must be on the list.
+
+     The catch block below now prints the ACTUAL EmailJS error object
+     to the console (not just a generic message) and shows a more
+     specific message in the on-page status line, so open DevTools →
+     Console after a failed submit and read what it says — that
+     points straight at which of the 5 causes above applies.
+  ========================================================= */
+
+  const EMAILJS_PUBLIC_KEY = "kv2PHs-wgy4nGgfMY";
+  const EMAILJS_SERVICE_ID = "service_areb3lg";
+  const EMAILJS_TEMPLATE_ID = "template_s5v6jcc";
+
+  if (window.emailjs) {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  } else {
+    console.error('[inquiry-form] EmailJS SDK failed to load from CDN — check your network/adblocker, the contact form cannot send without it.');
+  }
+
+  const inquiryForm = document.getElementById('inquiry-form');
+  const inquirySubmit = document.getElementById('inquiry-submit');
+  const formStatus = document.getElementById('form-status');
+
+  function setFormStatus(message, state) {
+    if (!formStatus) return;
+    formStatus.textContent = message || '';
+    formStatus.classList.remove('is-sending', 'is-success', 'is-error');
+    if (state) formStatus.classList.add(state);
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('c-name').value.trim();
+      const mobile = document.getElementById('c-mobile').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const type = document.getElementById('c-type').value.trim();
+      const details = document.getElementById('c-details').value.trim();
+
+      if (!name || !email) {
+        setFormStatus('Please fill in your name and email.', 'is-error');
+        return;
+      }
+
+      if (!window.emailjs) {
+        setFormStatus('Email service failed to load — check your connection and try again.', 'is-error');
+        return;
+      }
+
+      const templateParams = {
+        from_name: name,
+        from_mobile: mobile || 'Not provided',
+        from_email: email,
+        project_type: type || 'Not specified',
+        message: details || 'No additional details provided.'
+      };
+
+      inquirySubmit.disabled = true;
+      const labelEl = inquirySubmit.querySelector('.btn-label');
+      const originalLabel = labelEl ? labelEl.textContent : '';
+      if (labelEl) labelEl.textContent = 'Sending…';
+      setFormStatus('Sending your inquiry…', 'is-sending');
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(() => {
+          setFormStatus("Thanks! Your inquiry is on its way — we'll reply within 24 hours.", 'is-success');
+          inquiryForm.reset();
+        })
+        .catch((err) => {
+          // err is normally an EmailJSResponseStatus: { status, text }.
+          // Surfacing err.text (e.g. "The recipients address is empty",
+          // "Public Key is invalid", "Forbidden") is the fastest way to
+          // find which of the 5 causes listed above is the real culprit —
+          // a generic message alone hides that information from you.
+          console.error('EmailJS error:', err);
+          const detail = (err && (err.text || err.message)) ? String(err.text || err.message) : '';
+          setFormStatus(
+            detail
+              ? `Couldn't send (${detail}). Please try WhatsApp or email us directly.`
+              : 'Something went wrong sending your inquiry. Please try WhatsApp or email us directly.',
+            'is-error'
+          );
+        })
+        .finally(() => {
+          inquirySubmit.disabled = false;
+          if (labelEl) labelEl.textContent = originalLabel;
+        });
+    });
+  }
+
+</script>
+
+<script>
+/* =========================================================
+   LEADERBOARD — logic
+   Ported from the standalone "Proof Sheet" page and adapted to
+   use localStorage (see the big comment above the <section
+   id="leaderboard"> for why, and what to swap in for a real
+   shared/multi-visitor board).
+========================================================= */
+(function () {
+  const LB_STORAGE_KEY = 'nodewave-leaderboard-data';
+  const LB_DEFAULT_PIN = '9999';
+  let lbData = null;
+  let lbUnlocked = false;
+
+  function lbDefaultData() {
+    const members = [];
+    for (let i = 1; i <= 9; i++) members.push({ id: 'm' + i, name: 'Member ' + i });
+    return { members, submissions: [], pin: LB_DEFAULT_PIN };
+  }
+
+  function lbLoad() {
+    try {
+      const raw = window.localStorage.getItem(LB_STORAGE_KEY);
+      lbData = raw ? JSON.parse(raw) : lbDefaultData();
+    } catch (e) {
+      lbData = lbDefaultData();
+    }
+    if (!lbData.members || lbData.members.length === 0) lbData = lbDefaultData();
+    if (!lbData.pin) lbData.pin = LB_DEFAULT_PIN;
+    if (!lbData.submissions) lbData.submissions = [];
+  }
+
+  function lbSave() {
+    try {
+      window.localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(lbData));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function lbTotals() {
+    const map = {};
+    lbData.members.forEach(m => map[m.id] = { member: m, total: 0, count: 0 });
+    lbData.submissions.forEach(s => {
+      if (!map[s.memberId]) return;
+      map[s.memberId].total += (Number(s.quality) || 0) + (Number(s.timeliness) || 0) + (Number(s.bonus) || 0);
+      map[s.memberId].count += 1;
+    });
+    return Object.values(map).sort((a, b) => b.total - a.total || a.member.name.localeCompare(b.member.name));
+  }
+
+  function lbEscape(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function lbRenderBoard() {
+    const ranked = lbTotals();
+    const el = document.getElementById('lb-board-content');
+    if (!el) return;
+    if (ranked.every(r => r.count === 0)) {
+      el.innerHTML = '<div class="lb-empty">No scores yet. Once the admin logs submissions, standings will appear here.</div>';
+      return;
+    }
+    const top3 = ranked.slice(0, 3);
+    const rest = ranked.slice(3);
+    const podiumOrder = [top3[1], top3[0], top3[2]];
+
+    let podiumHtml = '<div class="lb-podium">';
+    podiumOrder.forEach(r => {
+      if (!r) { podiumHtml += '<div></div>'; return; }
+      const rankNum = ranked.indexOf(r) + 1;
+      const cls = rankNum === 1 ? 'lb-rank1' : rankNum === 2 ? 'lb-rank2' : 'lb-rank3';
+      podiumHtml += `<div class="lb-p-card ${cls}">
+        <div class="lb-p-mark">${rankNum}</div>
+        <p class="lb-p-name">${lbEscape(r.member.name)}</p>
+        <p class="lb-p-score">${r.total}</p>
+      </div>`;
+    });
+    podiumHtml += '</div>';
+
+    let listHtml = '';
+    rest.forEach((r, i) => {
+      const rankNum = i + 4;
+      listHtml += `<div class="lb-row">
+        <div class="lb-rank-num">${rankNum}</div>
+        <div>
+          <div class="lb-name">${lbEscape(r.member.name)}</div>
+          <div class="lb-sub">${r.count} submission${r.count === 1 ? '' : 's'}</div>
+        </div>
+        <div class="lb-score">${r.total}</div>
+      </div>`;
+    });
+
+    el.innerHTML = podiumHtml + listHtml;
+  }
+
+  function lbRenderAdminGate() {
+    const el = document.getElementById('lb-admin-content');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="lb-gate">
+        <h3>Admin access</h3>
+        <p>Enter the admin PIN to score submissions.</p>
+        <input type="password" id="lb-pin-input" placeholder="PIN">
+        <p class="lb-err" id="lb-pin-err">Incorrect PIN. Try again.</p>
+        <button class="lb-btn-primary" id="lb-pin-submit" style="width:100%;">Unlock</button>
+      </div>
+    `;
+    document.getElementById('lb-pin-submit').addEventListener('click', () => {
+      const val = document.getElementById('lb-pin-input').value;
+      if (val === lbData.pin) {
+        lbUnlocked = true;
+        lbRenderAdmin();
+      } else {
+        document.getElementById('lb-pin-err').style.display = 'block';
+      }
+    });
+    document.getElementById('lb-pin-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('lb-pin-submit').click();
+    });
+  }
+
+  function lbClamp(val, min, max) {
+    let n = Number(val);
+    if (isNaN(n)) n = 0;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function lbRenderAdmin() {
+    if (!lbUnlocked) { lbRenderAdminGate(); return; }
+    const el = document.getElementById('lb-admin-content');
+    if (!el) return;
+
+    const memberOptions = lbData.members.map(m => `<option value="${m.id}">${lbEscape(m.name)}</option>`).join('');
+
+    const memberRows = lbData.members.map(m => `
+      <div class="lb-member-row">
+        <input type="text" data-id="${m.id}" class="lb-member-name-input" value="${lbEscape(m.name)}">
+      </div>
+    `).join('');
+
+    const subsSorted = [...lbData.submissions].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const subsHtml = subsSorted.length ? subsSorted.map(s => {
+      const member = lbData.members.find(m => m.id === s.memberId);
+      const total = (Number(s.quality) || 0) + (Number(s.timeliness) || 0) + (Number(s.bonus) || 0);
+      return `<div class="lb-sub-item">
+        <div>
+          <div><strong>${lbEscape(member ? member.name : 'Unknown')}</strong> — ${lbEscape(s.title || 'Untitled submission')}</div>
+          <div class="lb-meta">quality ${s.quality || 0} &middot; timeliness ${s.timeliness || 0} &middot; bonus ${s.bonus || 0}${s.notes ? ' &middot; ' + lbEscape(s.notes) : ''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="lb-sub-total">${total}</span>
+          <button class="lb-btn-ghost" data-lb-del="${s.id}">Remove</button>
+        </div>
+      </div>`;
+    }).join('') : '<div class="lb-empty" style="padding:20px;">No submissions logged yet.</div>';
+
+    el.innerHTML = `
+      <div class="lb-card">
+        <h3>Log a submission</h3>
+        <p class="lb-hint">Score quality and timeliness out of 10 each. Use bonus for anything extra worth noting.</p>
+        <label for="lb-f-member">Member</label>
+        <select id="lb-f-member">${memberOptions}</select>
+        <label for="lb-f-title">Submission title</label>
+        <input type="text" id="lb-f-title" placeholder="Poster concept round 2">
+        <div class="lb-row3">
+          <div>
+            <label for="lb-f-quality">Quality (0&ndash;10)</label>
+            <input type="number" id="lb-f-quality" min="0" max="10" step="1" value="0">
+          </div>
+          <div>
+            <label for="lb-f-timeliness">Timeliness (0&ndash;10)</label>
+            <input type="number" id="lb-f-timeliness" min="0" max="10" step="1" value="0">
+          </div>
+          <div>
+            <label for="lb-f-bonus">Bonus (&minus;5&ndash;5)</label>
+            <input type="number" id="lb-f-bonus" min="-5" max="5" step="1" value="0">
+          </div>
+        </div>
+        <label for="lb-f-notes">Notes / reason (optional)</label>
+        <textarea id="lb-f-notes" placeholder="Submitted a day late but strong concept work"></textarea>
+        <button class="lb-btn-primary" id="lb-add-sub">Add submission</button>
+        <p class="lb-msg" id="lb-add-msg"></p>
+      </div>
+
+      <div class="lb-card">
+        <h3>Submissions log</h3>
+        <p class="lb-hint">Everything counted in the leaderboard totals.</p>
+        ${subsHtml}
+      </div>
+
+      <div class="lb-card">
+        <h3>Members</h3>
+        <p class="lb-hint">Names shown on the public leaderboard.</p>
+        ${memberRows}
+        <button class="lb-btn-primary" id="lb-save-members" style="margin-top:6px;">Save names</button>
+        <p class="lb-msg" id="lb-members-msg"></p>
+      </div>
+
+      <div class="lb-card">
+        <h3>Change PIN</h3>
+        <p class="lb-hint">This is a simple team gate, not real security — anyone with the PIN can score submissions.</p>
+        <div class="lb-row2">
+          <div>
+            <label for="lb-new-pin">New PIN</label>
+            <input type="password" id="lb-new-pin" placeholder="4+ digits">
+          </div>
+          <div>
+            <label for="lb-new-pin-confirm">Confirm PIN</label>
+            <input type="password" id="lb-new-pin-confirm" placeholder="Repeat PIN">
+          </div>
+        </div>
+        <button class="lb-btn-primary" id="lb-save-pin">Update PIN</button>
+        <p class="lb-msg" id="lb-pin-msg"></p>
+      </div>
+    `;
+
+    document.getElementById('lb-add-sub').addEventListener('click', () => {
+      const memberId = document.getElementById('lb-f-member').value;
+      const title = document.getElementById('lb-f-title').value.trim();
+      const quality = lbClamp(document.getElementById('lb-f-quality').value, 0, 10);
+      const timeliness = lbClamp(document.getElementById('lb-f-timeliness').value, 0, 10);
+      const bonus = lbClamp(document.getElementById('lb-f-bonus').value, -5, 5);
+      const notes = document.getElementById('lb-f-notes').value.trim();
+      const msg = document.getElementById('lb-add-msg');
+
+      if (!memberId) {
+        msg.textContent = 'Choose a member first.';
+        msg.className = 'lb-msg';
+        return;
+      }
+
+      lbData.submissions.push({
+        id: 's' + Date.now() + Math.random().toString(16).slice(2),
+        memberId, title, quality, timeliness, bonus, notes,
+        date: new Date().toISOString()
+      });
+
+      const ok = lbSave();
+      msg.textContent = ok ? 'Submission added.' : 'Could not save — try again.';
+      msg.className = ok ? 'lb-msg lb-ok' : 'lb-msg';
+      lbRenderAdmin();
+      lbRenderBoard();
+    });
+
+    el.querySelectorAll('[data-lb-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-lb-del');
+        lbData.submissions = lbData.submissions.filter(s => s.id !== id);
+        lbSave();
+        lbRenderAdmin();
+        lbRenderBoard();
+      });
+    });
+
+    document.getElementById('lb-save-members').addEventListener('click', () => {
+      el.querySelectorAll('.lb-member-name-input').forEach(inp => {
+        const id = inp.getAttribute('data-id');
+        const m = lbData.members.find(x => x.id === id);
+        if (m) m.name = inp.value.trim() || m.name;
+      });
+      const ok = lbSave();
+      const msg = document.getElementById('lb-members-msg');
+      msg.textContent = ok ? 'Names saved.' : 'Could not save — try again.';
+      msg.className = ok ? 'lb-msg lb-ok' : 'lb-msg';
+      lbRenderBoard();
+    });
+
+    document.getElementById('lb-save-pin').addEventListener('click', () => {
+      const p1 = document.getElementById('lb-new-pin').value;
+      const p2 = document.getElementById('lb-new-pin-confirm').value;
+      const msg = document.getElementById('lb-pin-msg');
+      if (p1.length < 4) {
+        msg.textContent = 'PIN must be at least 4 characters.';
+        msg.className = 'lb-msg';
+        return;
+      }
+      if (p1 !== p2) {
+        msg.textContent = "PINs don't match.";
+        msg.className = 'lb-msg';
+        return;
+      }
+      lbData.pin = p1;
+      const ok = lbSave();
+      msg.textContent = ok ? 'PIN updated.' : 'Could not save — try again.';
+      msg.className = ok ? 'lb-msg lb-ok' : 'lb-msg';
+    });
+  }
+
+  function lbInitTabs() {
+    document.querySelectorAll('.lb-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('lb-active'));
+        document.querySelectorAll('.lb-view').forEach(v => v.classList.remove('lb-active-view'));
+        tab.classList.add('lb-active');
+        const view = tab.getAttribute('data-lb-view');
+        document.getElementById('lb-' + view).classList.add('lb-active-view');
+        if (view === 'admin') lbRenderAdmin();
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('leaderboard')) return;
+    lbLoad();
+    lbInitTabs();
+    lbRenderBoard();
+  });
+})();
+</script>
+
+</body>
+</html>

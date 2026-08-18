@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NodeWave FWD — Welcome Aboard</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<canvas id="waves"></canvas>
+<div class="vignette"></div>
+
+<div class="stage">
+  <div class="card">
+    <div class="mark">
+      <div class="orbit-dot"></div>
+      <img src="logo.png" alt="NodeWave FWD logo" />
+    </div>
+
+    <p class="eyebrow">Welcome Aboard</p>
+    <h1>Enter <span class="accent">NodeWave&nbsp;FWD</span></h1>
+    <p class="sub">Just tell us your name to ride the wave.</p>
+
+    <form id="entry-form" novalidate>
+      <label for="name">Your Name</label>
+      <div class="field">
+        <input type="text" id="name" name="name" placeholder="Jane Doe" autocomplete="name" />
+      </div>
+      <p class="error" id="error-msg">Enter your name to continue.</p>
+
+      <button type="submit">
+        Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </form>
+
+    <p class="foot">SECURE · NO PASSWORD REQUIRED</p>
+  </div>
+</div>
+
+<script>
+  // --- ambient wave canvas ---
+  const canvas = document.getElementById('waves');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const layers = [
+    { amp: 26, len: 0.0018, speed: 0.00035, y: 0.62, color: 'rgba(53,214,232,0.10)' },
+    { amp: 40, len: 0.0012, speed: 0.00022, y: 0.72, color: 'rgba(58,91,217,0.10)' },
+    { amp: 18, len: 0.0025, speed: 0.0005,  y: 0.55, color: 'rgba(53,214,232,0.06)' },
+  ];
+
+  const particles = Array.from({ length: 14 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.6 + 0.6,
+    drift: Math.random() * 0.00006 + 0.00002,
+    phase: Math.random() * Math.PI * 2,
+  }));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+
+    layers.forEach(layer => {
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 8) {
+        const y = layer.y * h + Math.sin(x * layer.len + t * layer.speed) * layer.amp;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = layer.color;
+      ctx.fill();
+    });
+
+    particles.forEach(p => {
+      const px = p.x * w;
+      const py = p.y * h + Math.sin(t * p.drift + p.phase) * 20;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(53,214,232,0.55)';
+      ctx.shadowColor = 'rgba(53,214,232,0.8)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // --- form logic ---
+  const form = document.getElementById('entry-form');
+  const nameInput = document.getElementById('name');
+  const errorMsg = document.getElementById('error-msg');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) {
+      errorMsg.classList.add('show');
+      nameInput.focus();
+      return;
+    }
+    errorMsg.classList.remove('show');
+
+    // Store the name and move on. Replace this with your own
+    // navigation / auth logic.
+    sessionStorage.setItem('nodewave_name', name);
+    window.location.href = 'home.html';
+  });
+
+  nameInput.addEventListener('input', () => {
+    if (nameInput.value.trim()) errorMsg.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
